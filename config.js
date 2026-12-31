@@ -58,8 +58,8 @@ const TUTORIALES = [
 ];
 // Contadores. Solo cifras reales: actualízalas cuando cambien.
 const CIFRAS = [
-  { antes: '+', numero: 25, texto: 'videos hechos con IA' },
-  { antes: '', numero: 4, texto: 'negocios que ya usan mis videos' },
+  { antes: '', numero: 238, texto: 'videos hechos con IA' },
+  { antes: '', numero: 7, texto: 'negocios que ya usan mis videos' },
   { antes: '+', numero: 80, texto: 'cuentas entregadas cada semana' },
 ];
 // Códigos de referido. Sin codigo ni link, la tarjeta dice «Código en camino». Para sumar otro, copia una línea.
