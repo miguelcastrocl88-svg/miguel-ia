@@ -33,6 +33,9 @@ const enlaces = $$('nav a');
 const donde = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) enlaces.forEach(a => a.classList.toggle('aqui', a.hash === '#' + e.target.id)) }), { rootMargin: '-45% 0px -50%' });
 $$('main>section').forEach(s => donde.observe(s));
 
+const pant = $('#pantalla'), vc = pant.querySelector('video');
+$('#sonido').onclick = e => { vc.muted = !vc.muted; e.currentTarget.textContent = vc.muted ? 'Activar sonido' : 'Silenciar'; if (!vc.muted) { vc.currentTime = 0; vc.play().catch(() => {}) } };
+
 /* ---------- servicios ---------- */
 const paneles = $$('.panel');
 const activa = p => paneles.forEach(q => { q.classList.toggle('activo', q === p); q.querySelector('.cab').setAttribute('aria-expanded', q === p) });
@@ -98,7 +101,7 @@ function cuadro(t) {
   vel = mez(vel, lim((Y - prev) / 40, -1.5, 1.5), .12 * dt); prev = Y; sy = mez(sy, Y, 1 - Math.pow(.86, dt));
   mx = mez(mx, raton.x, .08 * dt); my = mez(my, raton.y, .08 * dt);
   // lecturas
-  const meta = lim(Y / Math.max(1, viaje.offsetHeight - H)), rs = estiran.map(e => e.getBoundingClientRect().top), rr = rueda.getBoundingClientRect(), total = alto(), enViaje = Y < viaje.offsetHeight;
+  const meta = lim(Y / Math.max(1, viaje.offsetHeight - H)), rs = estiran.map(e => e.getBoundingClientRect().top), rr = rueda.getBoundingClientRect(), pt = pant.parentNode.getBoundingClientRect().top, total = alto(), enViaje = Y < viaje.offsetHeight;
   const lr = Y < H * .8 ? letras.map(l => { const r = l.el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2] }) : null;
   const xCinta = cinta.scrollWidth / 6;
   // escrituras
@@ -119,6 +122,7 @@ function cuadro(t) {
   }
   const tope = movil ? 84 : 118; estiran.forEach((e, i) => e.style.setProperty('--an', quieto ? tope * .85 + '%' : mez(50, tope, suave(lim((H - rs[i]) / (H * .62)))).toFixed(1) + '%'));
   if (!quieto) { cin = (cin + (1.1 + Math.abs(vel) * 9) * dt) % xCinta; cinta.style.transform = `translateX(${-cin}px) skewX(${-vel * 14}deg)` }
+  if (!quieto && pt < H * 1.2 && pt > -H * 1.5) { const p = suave(lim((H - pt) / (H * .8))); pant.style.transform = `perspective(1200px) translateY(${(1 - p) * 90}px) rotateY(${(1 - p) * -38 + (fino ? (mx / W - .5) * 10 : 0)}deg) rotateZ(${(1 - p) * 9}deg) scale(${mez(.7, 1, p)})` }
   if (rr.top < H && rr.bottom > 0) {
     if (!girando && !girada && !quieto) { ang = (H - rr.top) * .06; disco.setAttribute('transform', `rotate(${ang})`) }
     const f = Math.floor(t / (girando ? 70 : 420)); focos.forEach((c, i) => c.setAttribute('fill', (i + f) % 3 ? '#4B3F94' : '#3DE8FF'));

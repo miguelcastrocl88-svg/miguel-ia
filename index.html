@@ -9,7 +9,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <canvas id="fondo" aria-hidden="true"></canvas>
@@ -66,6 +66,12 @@
 </section>
 
 <div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
+
+<section id="comercial" class="w dos">
+  <div><h2 class="estira">Deja de mirar.<br>Empieza a crear.</h2><p class="bajada">Aprende a usar Claude y pasa de consumir videos a hacer los tuyos.</p>
+  <a class="btn iman" style="margin-top:28px" data-wa="Hola Miguel, vi el comercial en tu web y quiero aprender a crear con IA.">Quiero aprender</a></div>
+  <div class="pantalla" id="pantalla"><video src="media/comercial.mp4" poster="media/comercial.jpg" muted loop playsinline preload="none"></video><button class="btn claro chico" id="sonido">Activar sonido</button></div>
+</section>
 
 <section id="empresas" class="w dos">
   <div><h2 class="estira">Trabajemos<br>juntos</h2><p class="bajada">¿Tu empresa necesita videos, una campaña o alguien que se encargue del contenido con IA? Cuéntame qué tienes en mente y te respondo con una propuesta.</p></div>
@@ -131,5 +137,5 @@
 <dialog id="dVideo"><button class="cerrar" aria-label="Cerrar">×</button><video id="grande" muted loop playsinline></video></dialog>
 <dialog id="dJuego"><div class="tope"><p>Puntos <b id="puntos">0</b></p><p>Tiempo <b id="tiempo">20</b></p><button class="cerrar" aria-label="Cerrar">×</button></div>
   <div class="cancha"><canvas id="cancha"></canvas><div id="aviso"></div></div></dialog>
-<script src="config.js?v=5"></script><script src="app.js?v=5"></script>
+<script src="config.js?v=6"></script><script src="app.js?v=6"></script>
 </body></html>
