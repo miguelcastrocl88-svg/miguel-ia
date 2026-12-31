@@ -68,7 +68,16 @@ $('#sonido').onclick = e => { vc.muted = !vc.muted; e.currentTarget.textContent 
 /* ---------- servicios ---------- */
 const paneles = $$('.panel');
 const activa = p => paneles.forEach(q => { q.classList.toggle('activo', q === p); q.querySelector('.cab').setAttribute('aria-expanded', q === p) });
-paneles.forEach(p => { p.querySelector('.cab').addEventListener('click', () => activa(p)); if (fino) p.addEventListener('pointerenter', () => innerWidth > 900 && activa(p)) });
+paneles.forEach(p => { p.querySelector('.cab').addEventListener('click', () => {
+  if (quieto) return activa(p);
+  const y = serv.offsetTop + (serv.offsetHeight - fija.clientHeight) * (paneles.indexOf(p) + .5) / paneles.length;
+  lenis ? lenis.scrollTo(y) : scrollTo({ top: y, behavior: 'smooth' });
+}) });
+/* servicios: la sección queda fija y el scroll abre cada panel; la lista se corre para que el abierto se vea entero */
+const serv = $('#servicios'), fija = $('.fija'), corre = $('.corre'); let abierto = 0, altos = [];
+const corrida = () => { const lista = $('#paneles'), i = abierto, arriba = lista.offsetTop + (innerWidth <= 900 ? i * (92 + 16) : 0); corre.style.transform = `translateY(${Math.min(0, Math.max(76, fija.clientHeight - altos[i] - 24) - arriba)}px)` };
+const midePaneles = () => { if (quieto) return; serv.classList.add('mide'); altos = paneles.map(p => { activa(p); return p.offsetHeight }); activa(paneles[abierto]); corrida(); void corre.offsetHeight; serv.classList.remove('mide') };
+midePaneles(); addEventListener('resize', midePaneles); document.fonts?.ready.then(midePaneles);
 
 { const el = $('#escribe'), F = ['Crea un video para mi tienda', 'Escribe un gancho que venda', 'Agrega voz y subtítulos'], pan = el.closest('.panel'); let f = 0, i = 0, pausa = 0;
   el.textContent = F[0];
@@ -137,7 +146,9 @@ function cuadro(t) {
   const meta = lim(Y / Math.max(1, viaje.offsetHeight - H)), rs = estiran.map(e => e.getBoundingClientRect().top), rr = rueda.getBoundingClientRect(), pt = pant.parentNode.getBoundingClientRect().top, total = alto(), enViaje = Y < viaje.offsetHeight;
   const lr = Y < H * .8 ? letras.map(l => { const r = l.el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2] }) : null;
   const xCinta = cinta.scrollWidth / 6, xLogos = logos.scrollWidth / 4;
+  const ps = -serv.getBoundingClientRect().top / Math.max(1, serv.offsetHeight - fija.clientHeight);
   // escrituras
+  if (!quieto) { const n = Math.min(paneles.length - 1, Math.floor(lim(ps) * paneles.length)); if (n !== abierto) { abierto = n; activa(paneles[n]); corrida() } }
   pv = quieto ? 0 : mez(pv, meta, 1 - Math.pow(.88, dt));
   $('#progreso').style.scale = `${total ? Y / total : 0} 1`; barra.classList.toggle('baja', Y > H * .6);
   if (Math.abs(Y - ultBarra) > 12) { barra.classList.toggle('oculta', Y > ultBarra && Y > H * 2 && !barra.contains(document.activeElement)); ultBarra = Y }

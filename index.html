@@ -9,7 +9,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 <canvas id="fondo" aria-hidden="true"></canvas>
@@ -49,7 +49,7 @@
 <div class="logos" aria-label="Herramientas con las que trabajo"><div id="logos"></div></div>
 
 <section id="servicios" class="w">
-  <h2 class="estira">Mis servicios</h2>
+  <div class="fija"><div class="corre"><h2 class="estira">Mis servicios</h2>
   <div class="paneles" id="paneles">
     <article class="panel activo"><video src="media/v3.mp4" poster="media/v3.jpg" muted loop playsinline preload="none"></video>
       <button class="cab" aria-expanded="true"><h3>Videos animados</h3></button>
@@ -67,6 +67,7 @@
       <button class="cab" aria-expanded="false"><h3>Créditos de IA</h3></button>
       <div class="cuerpo"><p>Para generar voces, videos e imágenes sin usar tarjeta de crédito. Cotizas según lo que necesites.</p><a class="btn claro iman" data-wa="Hola Miguel, quiero cotizar créditos de IA.">Cotizar créditos</a></div></article>
   </div>
+</div></div>
 </section>
 
 <div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
@@ -168,5 +169,5 @@
 <dialog id="dVideo"><button class="cerrar" aria-label="Cerrar">×</button><video id="grande" muted loop playsinline></video></dialog>
 <dialog id="dJuego"><div class="tope"><p>Puntos <b id="puntos">0</b></p><p>Tiempo <b id="tiempo">20</b></p><button class="cerrar" aria-label="Cerrar">×</button></div>
   <div class="cancha"><canvas id="cancha"></canvas><div id="aviso"></div></div></dialog>
-<script src="lenis.min.js"></script><script src="config.js?v=17"></script><script src="app.js?v=17"></script>
+<script src="lenis.min.js"></script><script src="config.js?v=18"></script><script src="app.js?v=18"></script>
 </body></html>
