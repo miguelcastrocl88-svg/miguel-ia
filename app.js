@@ -24,6 +24,31 @@ $('#lista').innerHTML = RESENAS.length ? RESENAS.map(r => `<div class="res"><b a
 $('#codigos').innerHTML = REFERIDOS.map(r => `<article class="cod">${r.logo ? `<img src="media/${r.logo}" alt="" width="72" height="72">` : ''}<div class="info"><h3>${esc(r.nombre)}</h3><p>${esc(r.para)}</p>${r.nota ? `<p class="nota">${esc(r.nota)}</p>` : ''}</div><div class="fila">${r.codigo ? `<button class="btn claro" data-copia="${esc(r.codigo)}">Copiar ${esc(r.codigo)}</button>` : ''}${/^https:/.test(r.link) ? `<a class="btn" target="_blank" rel="noopener sponsored" href="${esc(r.link)}">${esc(r.boton || 'Registrarme')}</a>` : ''}${r.codigo || r.link ? '' : '<span class="nota">Código en camino</span>'}</div></article>`).join('');
 $$('[data-copia]').forEach(b => { const t = b.textContent; b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copia); b.textContent = 'Copiado' } catch { b.textContent = b.dataset.copia } setTimeout(() => b.textContent = t, 1800) } });
 
+const sello = i => /\./.test(i) ? `<img src="media/${i}" alt="">` : `<svg viewBox="0 0 24 24"><use href="#lg-${i}"/></svg>`;
+$('#logos').innerHTML = Array(4).fill([['claude', 'Claude'], ['eleven', 'ElevenLabs'], ['canva.png', 'Canva'], ['capcut', 'CapCut'], ['codex', 'Codex'], ['office.svg', 'Office'], ['vibi.jpg', 'Vibi'], ['anthropic', 'Anthropic']].map(([i, t]) => `<span><b class="l-${i.split('.')[0]}">${sello(i)}</b>${t}</span>`).join('')).join('');
+$('#cifras').innerHTML = CIFRAS.map(c => `<div class="cifra"><strong aria-label="${c.antes}${c.numero}">${c.antes}<span data-n="${c.numero}">${c.numero}</span></strong><p>${esc(c.texto)}</p></div>`).join('');
+if (!quieto) {
+  const cuenta = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; cuenta.unobserve(e.target); const n = +e.target.dataset.n, t0 = performance.now(); (function sube(t) { const p = lim((t - t0) / 1700); e.target.textContent = Math.round(n * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(sube) })(t0) }), { threshold: .6 });
+  $$('[data-n]').forEach(e => cuenta.observe(e));
+  const el = $('#tipea'), F = ['Creo videos animados', 'Muevo clínicas en redes', 'Hago anuncios que venden', 'Te enseño a usar Claude']; let f = 0, i = F[0].length, dir = 0, espera = 26; // dir 0: borra, 1: escribe
+  setInterval(() => { if (espera-- > 0) return; if (dir) { el.textContent = F[f].slice(0, ++i); if (i >= F[f].length) { dir = 0; espera = 34 } } else { i = Math.max(0, i - 2); el.textContent = F[f].slice(0, i); if (!i) { dir = 1; f = (f + 1) % F.length; espera = 4 } } }, 55);
+}
+/* brillo que sigue al mouse en las tarjetas de vidrio */
+if (fino) $$('.caja,.tarj,.cod,.panel').forEach(v => v.addEventListener('pointermove', e => { const r = v.getBoundingClientRect(); v.style.setProperty('--bx', e.clientX - r.left + 'px'); v.style.setProperty('--by', e.clientY - r.top + 'px') }));
+
+/* ---------- malla de luz de la portada ---------- */
+const mc = $('#malla'), mg = mc.getContext('2d'); let nodos = [], mallaViva = false;
+function malla(W, H, Y, dt, x, y) {
+  const ver = 1 - lim(Y / (H * 1.6)); if (ver <= 0) { if (mallaViva) { mallaViva = false; mg.clearRect(0, 0, mc.width, mc.height) } return } mallaViva = true;
+  if (!nodos.length) nodos = Array.from({ length: W > 900 ? 110 : 42 }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * .0007, vy: (Math.random() - .5) * .0007, r: 1.4 + Math.random() * 2 }));
+  const D = mc.width / W; mg.setTransform(D, 0, 0, D, 0, 0); mg.clearRect(0, 0, W, H); mg.lineWidth = 1;
+  const P = nodos.map(n => { n.x = (n.x + n.vx * dt + 1) % 1; n.y = (n.y + n.vy * dt + 1) % 1; let px = n.x * W, py = n.y * H; const d = Math.hypot(px - x, py - y), c = Math.exp(-d * d / 42000); return { x: px + (x - px) * c * .16, y: py + (y - py) * c * .16, c, r: n.r } });
+  for (let i = 0; i < P.length; i++) { const a = P[i];
+    for (let j = i + 1; j < P.length; j++) { const b = P[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy; if (d < 28900) { mg.globalAlpha = ver * (1 - Math.sqrt(d) / 170) * (.42 + .6 * Math.max(a.c, b.c)); mg.strokeStyle = '#A98BFF'; mg.beginPath(); mg.moveTo(a.x, a.y); mg.lineTo(b.x, b.y); mg.stroke() } }
+    mg.globalAlpha = ver * (.45 + .55 * a.c); mg.fillStyle = a.c > .3 ? '#3DE8FF' : '#A98BFF'; mg.beginPath(); mg.arc(a.x, a.y, a.r + a.c * 1.6, 0, 7); mg.fill() }
+  mg.globalAlpha = 1;
+}
+
 /* ---------- aparición y videos ---------- */
 const ve = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ya'); ve.unobserve(e.target) } }), { threshold: .12 });
 $$('.sube,.prod').forEach(e => ve.observe(e));
@@ -81,7 +106,7 @@ if (gl) {
   U = Object.fromEntries('r m t s v k'.split(' ').map(k => [k, gl.getUniformLocation(p, k)]));
 }
 let DP = 1, FE = 1;
-function mide() { DP = Math.min(devicePixelRatio, 2); FE = Math.min(devicePixelRatio, 1.25); cv.width = innerWidth * DP; cv.height = innerHeight * DP; fc.width = innerWidth * FE; fc.height = innerHeight * FE; gl?.viewport(0, 0, fc.width, fc.height) }
+function mide() { DP = Math.min(devicePixelRatio, 2); FE = Math.min(devicePixelRatio, 1.25); cv.width = innerWidth * DP; cv.height = innerHeight * DP; mc.width = innerWidth * FE; mc.height = innerHeight * FE; fc.width = innerWidth * FE; fc.height = innerHeight * FE; gl?.viewport(0, 0, fc.width, fc.height) }
 mide(); addEventListener('resize', mide);
 
 /* ---------- ruleta: dibujo ---------- */
@@ -95,7 +120,11 @@ const disco = $('#disco'), focos = $$('.foco'); let ang = 0, girando = false, gi
 const viaje = $('.viaje'), intro = $('#intro'), rotulo = $('#rotulo'), barra = $('#barra'), estiran = $$('.estira'), cinta = $('#cinta'), rueda = $('.rueda');
 let sy = scrollY, vel = 0, prev = scrollY, cin = 0, mx = raton.x, my = raton.y, pv = 0, t0 = performance.now(), ultBarra = scrollY;
 const alto = () => document.documentElement.scrollHeight - innerHeight;
+const lenis = !quieto && fino && window.Lenis ? new Lenis({ lerp: .12, anchors: true }) : null;
+$$('dialog').forEach(d => new MutationObserver(() => d.open ? lenis?.stop() : lenis?.start()).observe(d, { attributes: true, attributeFilter: ['open'] }));
+const logos = $('#logos'); let lx = 0;
 function cuadro(t) {
+  lenis?.raf(t);
   const dt = Math.min((t - t0) / 16.67, 3); t0 = t;
   const W = innerWidth, H = innerHeight, movil = W <= 900, Y = scrollY;
   vel = mez(vel, lim((Y - prev) / 40, -1.5, 1.5), .12 * dt); prev = Y; sy = mez(sy, Y, 1 - Math.pow(.86, dt));
@@ -103,7 +132,7 @@ function cuadro(t) {
   // lecturas
   const meta = lim(Y / Math.max(1, viaje.offsetHeight - H)), rs = estiran.map(e => e.getBoundingClientRect().top), rr = rueda.getBoundingClientRect(), pt = pant.parentNode.getBoundingClientRect().top, total = alto(), enViaje = Y < viaje.offsetHeight;
   const lr = Y < H * .8 ? letras.map(l => { const r = l.el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2] }) : null;
-  const xCinta = cinta.scrollWidth / 6;
+  const xCinta = cinta.scrollWidth / 6, xLogos = logos.scrollWidth / 4;
   // escrituras
   pv = quieto ? 0 : mez(pv, meta, 1 - Math.pow(.88, dt));
   $('#progreso').style.scale = `${total ? Y / total : 0} 1`; barra.classList.toggle('baja', Y > H * .6);
@@ -121,7 +150,7 @@ function cuadro(t) {
       el.style.transform = `translate3d(${mez(x0, x1, a) + (1 - a) * px * 30 * (3 - Math.abs(k))}px,${mez(y0, y1, a) + (1 - a) * py * 20}px,${mez(-Math.abs(k) * 70, -Math.abs(c) * 90, a)}px) rotateY(${mez(k * -5 + px * 16, -c * 42, a) + vel * 12}deg) rotateZ(${mez(k * 7, 0, a)}deg)` });
   }
   const tope = movil ? 84 : 118; estiran.forEach((e, i) => e.style.setProperty('--an', quieto ? tope * .85 + '%' : mez(50, tope, suave(lim((H - rs[i]) / (H * .62)))).toFixed(1) + '%'));
-  if (!quieto) { cin = (cin + (1.1 + Math.abs(vel) * 9) * dt) % xCinta; cinta.style.transform = `translateX(${-cin}px) skewX(${-vel * 14}deg)` }
+  if (!quieto) { cin = (cin + (1.1 + Math.abs(vel) * 9) * dt) % xCinta; cinta.style.transform = `translateX(${-cin}px) skewX(${-vel * 14}deg)`; lx = (lx + (.8 + Math.abs(vel) * 7) * dt) % xLogos; logos.style.transform = `translateX(${lx - xLogos}px)`; malla(W, H, Y, dt, mx, my) }
   if (!quieto && pt < H * 1.2 && pt > -H * 1.5) { const p = suave(lim((H - pt) / (H * .8))); pant.style.transform = `perspective(1200px) translateY(${(1 - p) * 90}px) rotateY(${(1 - p) * -38 + (fino ? (mx / W - .5) * 10 : 0)}deg) rotateZ(${(1 - p) * 9}deg) scale(${mez(.7, 1, p)})` }
   if (rr.top < H && rr.bottom > 0) {
     if (!girando && !girada && !quieto) { ang = (H - rr.top) * .06; disco.setAttribute('transform', `rotate(${ang})`) }

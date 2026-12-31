@@ -13,6 +13,12 @@ const PREMIOS_JUEGO = [
 ];
 // Solo reseñas reales. Ejemplo: { nombre: 'Ana', estrellas: 5, texto: '...' }
 const RESENAS = [];
+// Contadores. Solo cifras reales: actualízalas cuando cambien.
+const CIFRAS = [
+  { antes: '+', numero: 25, texto: 'videos hechos con IA' },
+  { antes: '', numero: 4, texto: 'negocios que ya usan mis videos' },
+  { antes: '+', numero: 80, texto: 'cuentas entregadas cada semana' },
+];
 // Códigos de referido. Sin codigo ni link, la tarjeta dice «Código en camino». Para sumar otro, copia una línea.
 const REFERIDOS = [
   { nombre: 'Evolut', logo: 'evolut.png', para: 'Vende online sin tener stock', codigo: '', link: 'https://evolut.cl/ref/mc-ads' },
