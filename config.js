@@ -16,6 +16,7 @@ const RESENAS = [];
 // Códigos de referido. Sin codigo ni link, la tarjeta dice «Código en camino». Para sumar otro, copia una línea.
 const REFERIDOS = [
   { nombre: 'Evolut', para: 'Vende online sin tener stock', codigo: '', link: 'https://evolut.cl/ref/mc-ads' },
+  { nombre: 'OK Reviews', para: 'Reseñas con fotos y videos para tu tienda Shopify', codigo: 'MIGUE3PQ', link: 'https://okeyreviews.app/r/MIGUE3PQ', boton: 'Instalar', nota: 'En la app, escribe mi código donde dice «¿Te recomendó alguien?».' },
 ];
 // Servidor de la ruleta: sortea y registra allá. En localhost la ruleta funciona en modo de prueba.
 const API_RULETA = 'https://script.google.com/macros/s/AKfycby8fwpsNvxfXp0vGz2Rn8mAvkL0oWy8O_iIO6eW_oFk02wDrzGhjAVk_fGtGGB2UKfyiA/exec';
