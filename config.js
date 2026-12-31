@@ -56,6 +56,12 @@ const TUTORIALES = [
     { texto: 'Y entra con ella:', codigo: 'printenv OPENAI_API_KEY | codex login --with-api-key' },
   ], ojo: 'La API se cobra aparte: no usa los créditos de tu plan de ChatGPT.' },
 ];
+// Planes para partir de cero. Con monto, la tarjeta muestra la cifra; sin monto, muestra titular.
+const PLANES = [
+  { antes: 'Genera tus primeros', monto: 50, incluye: ['Creas tu primer video con IA', 'Eliges un servicio simple para ofrecer', 'Preparas tu mensaje para conseguir tu primer cliente'] },
+  { antes: 'Genera tus primeros', monto: 200, incluye: ['Armas un portafolio con tus videos', 'Aprendes a poner precio y a cotizar', 'Buscas clientes y cierras por WhatsApp'] },
+  { antes: 'Aprende a generar', titular: 'Ingresos recurrentes con IA', incluye: ['Pasas de ventas sueltas a clientes mensuales', 'Produces contenido por tandas con Claude', 'Ordenas entregas, cobros y seguimiento'] },
+];
 // Preguntas frecuentes: [pregunta, respuesta].
 const PREGUNTAS = [
   ['¿Cómo compro?', 'Agrega lo que quieras al carrito y envíame el pedido por WhatsApp. Ahí coordinamos el pago y la entrega.'],
