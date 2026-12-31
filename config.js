@@ -56,6 +56,17 @@ const TUTORIALES = [
     { texto: 'Y entra con ella:', codigo: 'printenv OPENAI_API_KEY | codex login --with-api-key' },
   ], ojo: 'La API se cobra aparte: no usa los créditos de tu plan de ChatGPT.' },
 ];
+// Preguntas frecuentes: [pregunta, respuesta].
+const PREGUNTAS = [
+  ['¿Cómo compro?', 'Agrega lo que quieras al carrito y envíame el pedido por WhatsApp. Ahí coordinamos el pago y la entrega.'],
+  ['¿Cómo pago?', 'Por transferencia y en pesos chilenos. No necesitas tarjeta de crédito.'],
+  ['¿Cómo recibo mi cuenta premium?', 'Te escribo por WhatsApp con lo que necesitas para entrar. En la sección Tutoriales están los pasos de cada herramienta.'],
+  ['¿Qué hago si mi cuenta falla?', 'Escríbeme por WhatsApp con una captura del error y lo reviso contigo.'],
+  ['¿Cuánto demora un video?', 'Depende de la duración y del estilo. Te confirmo la fecha de entrega antes de empezar.'],
+  ['¿Necesito experiencia para aprender a usar Claude?', 'No. Partes por tus primeros videos, con skills y herramientas ya listas.'],
+  ['¿También haces anuncios para Facebook?', 'Sí. Cuéntame de tu negocio en el formulario de empresas y te respondo con una propuesta.'],
+  ['¿Quién puede girar la ruleta?', 'Mis clientes, una vez por persona. Usa el mismo WhatsApp con el que compraste.'],
+];
 // Contadores. Solo cifras reales: actualízalas cuando cambien.
 const CIFRAS = [
   { antes: '', numero: 238, texto: 'videos hechos con IA' },
