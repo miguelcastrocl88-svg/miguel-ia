@@ -1,10 +1,10 @@
 // Lo que Miguel puede cambiar sin tocar el resto de la web.
 const WHATSAPP = '56971902881';
 const PRODUCTOS = [
-  { id: 'canva',  sigla: 'Ca', nombre: 'Canva Pro',  detalle: '1 mes, plantillas listas para editar', precio: 2500 },
-  { id: 'capcut', sigla: 'Cc', nombre: 'CapCut Pro', detalle: '30 días, sin marca de agua',           precio: 4900 },
-  { id: 'office', sigla: 'Of', nombre: 'Office 365', detalle: 'Word, Excel y PowerPoint',             precio: 5470 },
-  { id: 'vibi',   sigla: 'Vi', nombre: 'Vibi.pro',   detalle: '131.000 créditos para tus voces',      precio: 6900 },
+  { id: 'canva',  logo: 'canva', nombre: 'Canva Pro',  detalle: '1 mes, plantillas listas para editar', precio: 2500 },
+  { id: 'capcut', logo: 'capcut', nombre: 'CapCut Pro', detalle: '30 días, sin marca de agua',           precio: 4900 },
+  { id: 'office', logo: 'office', nombre: 'Office 365', detalle: 'Word, Excel y PowerPoint',             precio: 5470 },
+  { id: 'vibi',   logo: 'vibi.jpg', nombre: 'Vibi.pro',   detalle: '131.000 créditos para tus voces',      precio: 6900 },
 ];
 // Premios del minijuego, de menor a mayor puntaje.
 const PREMIOS_JUEGO = [
