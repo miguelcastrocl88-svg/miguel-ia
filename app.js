@@ -21,10 +21,11 @@ $('#grilla').innerHTML = PRODUCTOS.map((p, i) => `<div class="prod" style="--i:$
 $('#notas').innerHTML = [5, 4, 3, 2, 1].map(i => `<input type="radio" name="nota" id="n${i}" value="${i}" ${i === 5 ? 'checked' : ''} aria-label="${i} de 5"><label for="n${i}" aria-hidden="true">★</label>`).join('');
 $('#lista').innerHTML = RESENAS.length ? RESENAS.map(r => `<div class="res"><b aria-label="${r.estrellas} de 5">${'★'.repeat(r.estrellas)}</b><p>${esc(r.texto)}</p><p class="nota">${esc(r.nombre)}</p></div>`).join('') : '<p class="bajada">Todavía no hay reseñas publicadas. Si ya trabajaste conmigo, la primera puede ser la tuya.</p>';
 
-$('#codigos').innerHTML = REFERIDOS.map(r => `<article class="cod">${r.logo ? `<img src="media/${r.logo}" alt="" width="72" height="72">` : ''}<div class="info"><h3>${esc(r.nombre)}</h3><p>${esc(r.para)}</p>${r.nota ? `<p class="nota">${esc(r.nota)}</p>` : ''}</div><div class="fila">${r.codigo ? `<button class="btn claro" data-copia="${esc(r.codigo)}">Copiar ${esc(r.codigo)}</button>` : ''}${/^https:/.test(r.link) ? `<a class="btn" target="_blank" rel="noopener sponsored" href="${esc(r.link)}">${esc(r.boton || 'Registrarme')}</a>` : ''}${r.codigo || r.link ? '' : '<span class="nota">Código en camino</span>'}</div></article>`).join('');
-$$('[data-copia]').forEach(b => { const t = b.textContent; b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copia); b.textContent = 'Copiado' } catch { b.textContent = b.dataset.copia } setTimeout(() => b.textContent = t, 1800) } });
-
 const sello = i => /\./.test(i) ? `<img src="media/${i}" alt="">` : `<svg viewBox="0 0 24 24"><use href="#lg-${i}"/></svg>`;
+$('#tutos').innerHTML = TUTORIALES.map(t => `<details class="tuto" name="tuto"><summary><b class="l-${t.logo.split('.')[0]}">${sello(t.logo)}</b><h3>${esc(t.nombre)}</h3></summary><ol>${t.pasos.map(p => `<li>${esc(p.texto || p)}${p.codigo ? `<div class="cmd"><pre>${esc(p.codigo)}</pre><button class="btn claro chico" data-copia="${esc(p.codigo)}">Copiar</button></div>` : ''}</li>`).join('')}</ol><p class="ojo">${esc(t.ojo)}</p></details>`).join('');
+$('#codigos').innerHTML = REFERIDOS.map(r => `<article class="cod">${r.logo ? `<img src="media/${r.logo}" alt="" width="72" height="72">` : ''}<div class="info"><h3>${esc(r.nombre)}</h3><p>${esc(r.para)}</p>${r.nota ? `<p class="nota">${esc(r.nota)}</p>` : ''}</div><div class="fila">${r.codigo ? `<button class="btn claro" data-copia="${esc(r.codigo)}">Copiar ${esc(r.codigo)}</button>` : ''}${/^https:/.test(r.link) ? `<a class="btn" target="_blank" rel="noopener sponsored" href="${esc(r.link)}">${esc(r.boton || 'Registrarme')}</a>` : ''}${r.codigo || r.link ? '' : '<span class="nota">Código en camino</span>'}</div></article>`).join('');
+$$('[data-copia]').forEach(b => { const t = b.textContent; b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copia); b.textContent = 'Copiado' } catch { const p = b.previousElementSibling; if (p?.matches('pre')) { getSelection().selectAllChildren(p); b.textContent = 'Cópialo de arriba' } else b.textContent = b.dataset.copia } setTimeout(() => b.textContent = t, 1800) } });
+
 $('#logos').innerHTML = Array(4).fill([['claude', 'Claude'], ['eleven', 'ElevenLabs'], ['canva.png', 'Canva'], ['capcut', 'CapCut'], ['codex', 'Codex'], ['office.svg', 'Office'], ['vibi.jpg', 'Vibi'], ['anthropic', 'Anthropic']].map(([i, t]) => `<span><b class="l-${i.split('.')[0]}">${sello(i)}</b>${t}</span>`).join('')).join('');
 $('#cifras').innerHTML = CIFRAS.map(c => `<div class="cifra"><strong aria-label="${c.antes}${c.numero}">${c.antes}<span data-n="${c.numero}">${c.numero}</span></strong><p>${esc(c.texto)}</p></div>`).join('');
 if (!quieto) {
@@ -34,7 +35,7 @@ if (!quieto) {
   setInterval(() => { if (espera-- > 0) return; if (dir) { el.textContent = F[f].slice(0, ++i); if (i >= F[f].length) { dir = 0; espera = 34 } } else { i = Math.max(0, i - 2); el.textContent = F[f].slice(0, i); if (!i) { dir = 1; f = (f + 1) % F.length; espera = 4 } } }, 55);
 }
 /* brillo que sigue al mouse en las tarjetas de vidrio */
-if (fino) $$('.caja,.tarj,.cod,.panel').forEach(v => v.addEventListener('pointermove', e => { const r = v.getBoundingClientRect(); v.style.setProperty('--bx', e.clientX - r.left + 'px'); v.style.setProperty('--by', e.clientY - r.top + 'px') }));
+if (fino) $$('.caja,.tarj,.cod,.tuto,.panel').forEach(v => v.addEventListener('pointermove', e => { const r = v.getBoundingClientRect(); v.style.setProperty('--bx', e.clientX - r.left + 'px'); v.style.setProperty('--by', e.clientY - r.top + 'px') }));
 
 /* ---------- malla de luz de la portada ---------- */
 const mc = $('#malla'), mg = mc.getContext('2d'); let nodos = [], mallaViva = false;
