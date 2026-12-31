@@ -1,0 +1,21 @@
+// Lo que Miguel puede cambiar sin tocar el resto de la web.
+const WHATSAPP = '56971902881';
+const PRODUCTOS = [
+  { id: 'canva',  sigla: 'Ca', nombre: 'Canva Pro',  detalle: '1 mes, plantillas listas para editar', precio: 2500 },
+  { id: 'capcut', sigla: 'Cc', nombre: 'CapCut Pro', detalle: '30 días, sin marca de agua',           precio: 4900 },
+  { id: 'office', sigla: 'Of', nombre: 'Office 365', detalle: 'Word, Excel y PowerPoint',             precio: 5470 },
+  { id: 'vibi',   sigla: 'Vi', nombre: 'Vibi.pro',   detalle: '131.000 créditos para tus voces',      precio: 6900 },
+];
+// Premios del minijuego, de menor a mayor puntaje.
+const PREMIOS_JUEGO = [
+  { puntos: 30, nombre: '10% de descuento' },
+  { puntos: 55, nombre: '1 mes de Canva Pro' },
+];
+// Solo reseñas reales. Ejemplo: { nombre: 'Ana', estrellas: 5, texto: '...' }
+const RESENAS = [];
+// Códigos de referido. Sin codigo ni link, la tarjeta dice «Código en camino». Para sumar otro, copia una línea.
+const REFERIDOS = [
+  { nombre: 'Evolut', para: 'Vende online sin tener stock', codigo: '', link: 'https://evolut.cl/ref/mc-ads' },
+];
+// Servidor de la ruleta: sortea y registra allá. En localhost la ruleta funciona en modo de prueba.
+const API_RULETA = 'https://script.google.com/macros/s/AKfycby8fwpsNvxfXp0vGz2Rn8mAvkL0oWy8O_iIO6eW_oFk02wDrzGhjAVk_fGtGGB2UKfyiA/exec';
